@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NutrIA
 
-## Getting Started
+Web app del mundo fit/salud para encontrar equivalencias de alimentos. Selecciona un alimento y descubre todas las opciones equivalentes en valor nutricional.
 
-First, run the development server:
+## Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Lenguaje**: TypeScript
+- **Base de datos**: PostgreSQL (Neon) + Prisma
+- **Auth**: NextAuth.js v5 + GitHub
+- **UI**: Tailwind CSS v4 + shadcn/ui (base-ui)
+- **Validación**: Zod
+- **Testing**: Vitest + React Testing Library
+- **Deploy**: Vercel
+
+## Instalación
 
 ```bash
+# Clonar el repositorio
+git clone https://github.com/tu-usuario/nutria.git
+cd nutria
+
+# Instalar dependencias
+npm install
+
+# Configurar variables de entorno
+cp .env.example .env
+# Editar .env con tus credenciales
+
+# Generar cliente de Prisma y aplicar migraciones
+npx prisma migrate dev
+
+# Poblar la base de datos con datos de ejemplo
+npm run seed
+
+# Iniciar el servidor de desarrollo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Variables de entorno
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Ver [.env.example](./.env.example) para la lista completa.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Descripción |
+|---|---|
+| `DATABASE_URL` | URL de conexión a PostgreSQL (Neon) |
+| `AUTH_SECRET` | Secreto para NextAuth (genera con `openssl rand -base64 32`) |
+| `AUTH_GOOGLE_ID` | Client ID de tu Google OAuth App |
+| `AUTH_GOOGLE_SECRET` | Client Secret de tu Google OAuth App |
+| `ALLOWED_EMAILS` | Emails permitidos separados por coma (opcional) |
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev        # Servidor de desarrollo
+npm run build      # Build de producción
+npm run start      # Servidor de producción
+npm run test       # Tests en modo watch
+npm run test:run   # Tests una sola vez
+npm run lint       # Linter
+npm run seed       # Poblar BD con datos de ejemplo
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentación
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [CONVENTIONS.md](./CONVENTIONS.md) — Convenciones de código
+- [DESIGN.md](./DESIGN.md) — Diseño del sistema y entidades
+- [TECH_DECISIONS.md](./TECH_DECISIONS.md) — Decisiones técnicas
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Cómo contribuir
 
-## Deploy on Vercel
+## Licencia
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Business Source License 1.1 — ver [LICENSE](./LICENSE)
