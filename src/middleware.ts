@@ -1,10 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getToken } from "next-auth/jwt";
+import { auth } from "@/lib/auth";
+import { NextResponse } from "next/server";
 
-export async function middleware(req: NextRequest) {
+export default auth((req) => {
   const { pathname } = req.nextUrl;
-
-  const token = await getToken({ req, secret: process.env.AUTH_SECRET });
+  const token = req.auth;
 
   // Protect all routes except auth and public assets
   if (!token && pathname !== "/" && !pathname.startsWith("/api/auth")) {
@@ -12,10 +11,10 @@ export async function middleware(req: NextRequest) {
   }
 
   // Admin-only routes
-  if (pathname.startsWith("/admin") && token?.role !== "ADMIN") {
+  if (pathname.startsWith("/admin") && token?.user?.role !== "ADMIN") {
     return NextResponse.redirect(new URL("/", req.url));
   }
-}
+});
 
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
